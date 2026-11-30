@@ -30,17 +30,18 @@
         /* 💜 "DENİZ" yazıldığında aktif olacak Kalpli & Pofuduk Mor Tema 💜 */
         [data-theme="cute-purple"] {
             --background-color: #fbf7ff;
-            --color-text: #5b21b6;
-            --color-border: #e9d5ff;
+            --color-text: #5b21b6; /* Koyu mor yazı */
+            --color-border: #e9d5ff; /* Açık mor çerçeveler */
             --tile-bg: #ffffff;
-            --key-bg: #f3e8ff;
+            --key-bg: #f3e8ff; /* Pofuduk mor tuşlar */
             --key-active: #d8b4fe;
-            --color-correct: #a855f7;
-            --color-present: #f472b6;
-            --color-absent: #94a3b8; /* beyaz yazı okunsun diye koyulaştırıldı */
-            --border-radius: 16px;
+            --color-correct: #a855f7; /* Canlı Mor */
+            --color-present: #f472b6; /* Şirin Pembe */
+            --color-absent: #cbd5e1;
+            --border-radius: 16px; /* Kutuları pofuduk yuvarlak yapar */
         }
 
+        /* Mor tema aktifken arka plana sevimli benekler ekleyelim */
         [data-theme="cute-purple"] body {
             background-image: radial-gradient(#f3e8ff 20%, transparent 20%), radial-gradient(#f5f3ff 20%, transparent 20%);
             background-size: 20px 20px;
@@ -56,7 +57,6 @@
             color: var(--color-text);
             margin: 0;
             padding: 20px;
-            box-sizing: border-box;
             min-height: 100vh;
             transition: background-color 0.3s ease, color 0.3s ease;
         }
@@ -110,7 +110,7 @@
         #message {
             font-weight: bold;
             font-size: 1.2rem;
-            color: #db2777;
+            color: #db2777; /* Tatlı pembe/kırmızı ton */
             text-align: center;
         }
 
@@ -132,9 +132,8 @@
             grid-template-rows: repeat(6, 1fr);
             gap: 5px;
             padding: 10px;
-            box-sizing: border-box;
-            width: min(330px, 100%);
-            height: auto;
+            width: 330px;
+            height: 400px;
         }
 
         .row {
@@ -149,7 +148,6 @@
             display: inline-flex;
             justify-content: center;
             align-items: center;
-            aspect-ratio: 1;
             font-size: 2rem;
             font-weight: bold;
             text-transform: uppercase;
@@ -164,7 +162,7 @@
         }
 
         [data-theme="cute-purple"] .tile[data-state="tiled"] {
-            border-color: #c084fc;
+            border-color: #c084fc; /* Mor modda yazılan harf çerçevesi */
         }
 
         .tile[data-state="correct"] {
@@ -191,7 +189,6 @@
             gap: 8px;
             width: 100%;
             padding: 0 10px;
-            box-sizing: border-box;
         }
 
         .keyboard-row {
@@ -209,8 +206,6 @@
             font-size: 1.1rem;
             font-weight: bold;
             height: 58px;
-            padding: 0;
-            min-width: 0;
             cursor: pointer;
             user-select: none;
             display: flex;
@@ -243,13 +238,6 @@
             background-color: var(--color-absent);
             color: white;
         }
-
-        @media (max-width: 400px) {
-            .keyboard-row { gap: 3px; }
-            .key { font-size: 0.95rem; height: 52px; }
-            .key.wide { font-size: 0.75rem; }
-            .tile { font-size: 1.6rem; }
-        }
     </style>
 </head>
 <body>
@@ -271,39 +259,27 @@
     <script>
         const ROW_COUNT = 6;
         const COL_COUNT = 5;
-
-        // Gizli kelime havuzu
-        const KELIMELER = [
-            "DENİZ", "SABAH", "SABIR", "SABUN", "SAÇAK", "SALÇA", "DURUM", "DOLAR",
+        
+        let KELIMELER = [
+            "DENİZ", "SABAH", "SABIR", "SABUN", "SAÇAK", "SALÇA", "DURUM", "DOLAR", 
             "KALEM", "KAPAK", "KAVUN", "ÇİÇEK", "KİTAP", "BEYAZ", "SEVDA", "MASAL"
-        ];
-
-        // Tahmin olarak kabul edilen ek kelimeler (istediğin kadar genişletebilirsin)
-        const GECERLI_TAHMINLER = [
-            "ARABA", "BAHAR", "BALIK", "BULUT", "ÇOCUK", "DÜNYA", "GÜNEŞ", "GÜZEL",
-            "HAYAT", "KALIN", "KÖPEK", "KÖPRÜ", "SINIF", "SORUN", "TARİH", "YAZAR",
-            "ZAMAN", "ŞEKER", "ÇEKİÇ"
-        ];
-
+        ]; 
         let secretWord = "";
         let currentRow = 0;
         let currentCol = 0;
         let gameOver = false;
-        let baseTheme = "light"; // kullanıcının seçtiği normal tema (light / dark)
 
         const board = document.getElementById("board");
         const keyboard = document.getElementById("keyboard");
         const message = document.getElementById("message");
         const newGameBtn = document.getElementById("new-game-btn");
         const logo = document.getElementById("logo");
-        const themeBtn = document.getElementById("theme-toggle");
 
         const KEYBOARD_LAYOUT = [
             ["E", "R", "T", "Y", "U", "I", "O", "P", "Ğ", "Ü"],
             ["A", "S", "D", "F", "G", "H", "J", "K", "L", "Ş", "İ"],
             ["ENTER", "Z", "X", "C", "V", "B", "N", "M", "Ö", "Ç", "SİL"]
         ];
-        const VALID_LETTERS = KEYBOARD_LAYOUT.flat().filter(k => k.length === 1);
 
         function turkceBuyukHarf(metin) {
             return metin
@@ -312,27 +288,36 @@
                 .toUpperCase();
         }
 
-        function applyTheme(theme) {
-            const root = document.documentElement;
-            if (theme === "dark") {
-                root.setAttribute("data-theme", "dark");
-                themeBtn.textContent = "☀️ Aydınlık";
-                logo.textContent = "WORDLE";
-            } else if (theme === "cute-purple") {
-                root.setAttribute("data-theme", "cute-purple");
-                themeBtn.textContent = "💜 Kalpli Mod";
-                logo.textContent = "🎀 WORDLE 💜";
-            } else {
-                root.removeAttribute("data-theme");
-                themeBtn.textContent = "🌙 Karanlık";
-                logo.textContent = "WORDLE";
-            }
+        function cleanTextForCheck(text) {
+            // Türkçe karakterleri tamamen standartlaştırarak kontrol hatalarını sıfırlıyoruz.
+            return text
+                .replace(/İ/g, "I")
+                .replace(/ı/g, "I")
+                .replace(/i/g, "I")
+                .toUpperCase()
+                .trim();
         }
 
         function toggleTheme() {
-            // Mor moddayken butona basınca da normal temalar arasında geçiş yapılır
-            baseTheme = baseTheme === "dark" ? "light" : "dark";
-            applyTheme(baseTheme);
+            const currentTheme = document.documentElement.getAttribute("data-theme");
+            const toggleBtn = document.getElementById("theme-toggle");
+            
+            if (currentTheme === "cute-purple") {
+                document.documentElement.setAttribute("data-theme", "dark");
+                toggleBtn.textContent = "☀️ Aydınlık";
+                logo.textContent = "WORDLE";
+                return;
+            }
+
+            if (currentTheme === "dark") {
+                document.documentElement.removeAttribute("data-theme");
+                toggleBtn.textContent = "🌙 Karanlık";
+                logo.textContent = "WORDLE";
+            } else {
+                document.documentElement.setAttribute("data-theme", "dark");
+                toggleBtn.textContent = "☀️ Aydınlık";
+                logo.textContent = "WORDLE";
+            }
         }
 
         function initGame() {
@@ -342,11 +327,16 @@
             newGameBtn.style.display = "none";
             message.textContent = "";
 
-            // Mor moddan çık, kullanıcının önceki temasına dön
-            applyTheme(baseTheme);
+            if (document.documentElement.getAttribute("data-theme") === "cute-purple") {
+                document.documentElement.removeAttribute("data-theme");
+                document.getElementById("theme-toggle").textContent = "🌙 Karanlık";
+                logo.textContent = "WORDLE";
+            }
 
             secretWord = KELIMELER[Math.floor(Math.random() * KELIMELER.length)];
+            console.log("Hile Gözcücü (Kelime):", secretWord); 
 
+            // Matrisi Oluştur
             board.innerHTML = "";
             for (let r = 0; r < ROW_COUNT; r++) {
                 const rowDiv = document.createElement("div");
@@ -360,6 +350,7 @@
                 board.appendChild(rowDiv);
             }
 
+            // Klavyeyi Oluştur
             keyboard.innerHTML = "";
             KEYBOARD_LAYOUT.forEach(row => {
                 const rowDiv = document.createElement("div");
@@ -372,10 +363,7 @@
                     if (keyText === "ENTER" || keyText === "SİL") {
                         button.classList.add("wide");
                     }
-                    button.addEventListener("click", () => {
-                        handleInput(keyText);
-                        button.blur(); // odak kalmasın, Enter çift tetiklenmesin
-                    });
+                    button.addEventListener("click", () => handleInput(keyText));
                     rowDiv.appendChild(button);
                 });
                 keyboard.appendChild(rowDiv);
@@ -397,18 +385,19 @@
                     tile.removeAttribute("data-state");
                 }
                 message.textContent = "";
-            }
+            } 
             else if (key === "ENTER") {
                 if (currentCol === COL_COUNT) {
                     checkRow();
                 } else {
                     showMessage("Kelimeyi tamamlayın! 🥺");
                 }
-            }
-            else if (key.length === 1 && VALID_LETTERS.includes(turkceBuyukHarf(key))) {
+            } 
+            else if (/^[A-ZĞÜŞİÖÇIıi]$/i.test(key)) { 
                 if (currentCol < COL_COUNT) {
                     const tile = document.getElementById(`tile-${currentRow}-${currentCol}`);
-                    tile.textContent = turkceBuyukHarf(key);
+                    const upperKey = turkceBuyukHarf(key); 
+                    tile.textContent = upperKey;
                     tile.setAttribute("data-state", "tiled");
                     currentCol++;
                 }
@@ -416,15 +405,13 @@
         }
 
         document.addEventListener("keydown", (e) => {
-            if (e.ctrlKey || e.metaKey || e.altKey) return; // Ctrl+R vb. harf yazmasın
-
-            if (e.key === "Backspace") {
+            let key = e.key;
+            if (key === "Backspace") {
                 handleInput("SİL");
-            } else if (e.key === "Enter") {
-                e.preventDefault(); // odaktaki butonun ikinci kez tıklanmasını engeller
+            } else if (key === "Enter") {
                 handleInput("ENTER");
             } else {
-                handleInput(e.key);
+                handleInput(key);
             }
         });
 
@@ -434,16 +421,22 @@
                 guess += document.getElementById(`tile-${currentRow}-${c}`).textContent;
             }
 
-            if (!KELIMELER.includes(guess) && !GECERLI_TAHMINLER.includes(guess)) {
-                showMessage("Sözlükte bulunamadı! 😿");
-                return;
-            }
-
-            // 💜 DENİZ sürprizi (kutulardaki metin zaten Türkçe kurallarıyla büyütüldü)
-            if (guess === "DENİZ") {
-                applyTheme("cute-purple");
+            // --- 💜 ÖNCELİKLİ "DENİZ" SÜRPRİZ KONTROLÜ 💜 ---
+            // Sözlük kontrolünden önce mor tema kontrolünü yaparak tüm takılmaları önlüyoruz.
+            const cleanGuess = cleanTextForCheck(guess);
+            if (cleanGuess === "DENIZ") {
+                document.documentElement.setAttribute("data-theme", "cute-purple");
+                document.getElementById("theme-toggle").textContent = "💜 Kalpli Mod";
+                logo.textContent = "🎀 WORDLE 💜";
                 showMessage("✨ Tatlış kalpli mod açıldı! ✨");
+            } else {
+                // Eğer yazılan kelime DENİZ değilse normal sözlük kontrolünü yapmaya devam et
+                if (!KELIMELER.includes(guess)) {
+                    showMessage("Sözlükte bulunamadı! 😿");
+                    return;
+                }
             }
+            // --------------------------------------------------------
 
             let secretLetters = secretWord.split("");
             let rowStates = Array(COL_COUNT).fill("absent");
@@ -451,7 +444,7 @@
             for (let c = 0; c < COL_COUNT; c++) {
                 if (guess[c] === secretWord[c]) {
                     rowStates[c] = "correct";
-                    secretLetters[c] = null;
+                    secretLetters[c] = null; 
                 }
             }
 
@@ -467,21 +460,24 @@
 
             for (let c = 0; c < COL_COUNT; c++) {
                 const tile = document.getElementById(`tile-${currentRow}-${c}`);
-                tile.setAttribute("data-state", rowStates[c]);
-                updateKeyboard(guess[c], rowStates[c]);
+                const letter = guess[c];
+                const state = rowStates[c];
+
+                tile.setAttribute("data-state", state);
+                updateKeyboard(letter, state);
             }
 
             if (guess === secretWord) {
                 showMessage("Tebrikler! Kazandınız! 🎉💜✨");
                 gameOver = true;
-                newGameBtn.style.display = "block";
+                newGameBtn.style.display = "block"; 
                 return;
             }
 
             if (currentRow === ROW_COUNT - 1) {
                 showMessage(`Olsun, bir dahakine! Kelime: ${secretWord} 🥺`);
                 gameOver = true;
-                newGameBtn.style.display = "block";
+                newGameBtn.style.display = "block"; 
                 return;
             }
 
