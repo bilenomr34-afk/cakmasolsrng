@@ -27,21 +27,19 @@
             --key-active: #565758;
         }
 
-        /* 💜 "DENİZ" yazıldığında aktif olacak Kalpli & Pofuduk Mor Tema 💜 */
         [data-theme="cute-purple"] {
             --background-color: #fbf7ff;
-            --color-text: #5b21b6; /* Koyu mor yazı */
-            --color-border: #e9d5ff; /* Açık mor çerçeveler */
+            --color-text: #5b21b6;
+            --color-border: #e9d5ff;
             --tile-bg: #ffffff;
-            --key-bg: #f3e8ff; /* Pofuduk mor tuşlar */
+            --key-bg: #f3e8ff;
             --key-active: #d8b4fe;
-            --color-correct: #a855f7; /* Canlı Mor */
-            --color-present: #f472b6; /* Şirin Pembe */
+            --color-correct: #a855f7;
+            --color-present: #f472b6;
             --color-absent: #cbd5e1;
-            --border-radius: 16px; /* Kutuları pofuduk yuvarlak yapar */
+            --border-radius: 16px;
         }
 
-        /* Mor tema aktifken arka plana sevimli benekler ekleyelim */
         [data-theme="cute-purple"] body {
             background-image: radial-gradient(#f3e8ff 20%, transparent 20%), radial-gradient(#f5f3ff 20%, transparent 20%);
             background-size: 20px 20px;
@@ -110,7 +108,7 @@
         #message {
             font-weight: bold;
             font-size: 1.2rem;
-            color: #db2777; /* Tatlı pembe/kırmızı ton */
+            color: #db2777;
             text-align: center;
         }
 
@@ -162,7 +160,7 @@
         }
 
         [data-theme="cute-purple"] .tile[data-state="tiled"] {
-            border-color: #c084fc; /* Mor modda yazılan harf çerçevesi */
+            border-color: #c084fc;
         }
 
         .tile[data-state="correct"] {
@@ -259,197 +257,197 @@
     <script>
         const ROW_COUNT = 6;
         const COL_COUNT = 5;
-        
-        let KELIMELER = [
-            "ABAZA", "ABDAL", "ABİDE", "ABONE", "ACELE", "ACEMİ", "AÇLIK", "AÇMAZ", "ADALE", "ADALI", 
-  "ADAMA", "ADAMI", "ADRES", "AFGAN", "AFİŞE", "AFYON", "AĞLAK", "AHBAP", "AHENK", "AHİZE", 
-  "AHLAK", "AHLAT", "AHMET", "AHŞAP", "AHVAL", "AİDAT", "AJANS", "AKICI", "AKKUSH", "AKORT", 
-  "AKRAN", "AKREP", "AKSAK", "AKSAM", "AKŞAM", "AKSON", "ALACA", "ALAKA", "ALARM", "ALBAY", 
-  "ALBÜM", "ALÇAK", "ALENİ", "ALEVİ", "ALICI", "ALİZE", "ALKIM", "ALKOL", "ALMAN", "ALTIN", 
-  "ALTIZ", "AMBAR", "AMİGO", "AMORF", "AMPER", "AMPUL", "ANANE", "ANKET", "ANLIK", "ANTEP", 
-  "ANTET", "ANTİK", "ANUT", "APORT", "APOTR", "APRON", "ARABA", "ARACI", "ARAMA", "ARAZİ", 
-  "ARDIÇ", "ARENA", "ARICI", "ARİFE", "ARIZA", "ARSIZ", "ARŞİV", "ARTIK", "ASALET", "ASKER", 
-  "ASLAN", "ASTAR", "ASTIM", "AŞAMA", "AŞEVİ", "AŞICI", "AŞINA", "ATAŞE", "ATICI", "ATLAS", 
-  "ATLET", "AVANS", "AVARE", "AVİZE", "AYDIN", "AYGIR", "AYLAK", "AYLIK", "AYRAN", "AYRIÇ", 
-  "AYRIK", "AYRIM", "AYRIT", "AZAMİ", "AZİZE", "AZMAN", "BACAK", "BADEM", "BAGAJ", "BAGET", 
-  "BAĞCI", "BAĞIŞ", "BAĞLI", "BAHAR", "BAHÇE", "BAHİR", "BAHİS", "BAKAM", "BAKIM", "BAKIR", 
-  "BAKIŞ", "BAKLA", "BALAT", "BALCI", "BALET", "BALIK", "BALON", "BALTA", "BALYA", "BAMYA", 
-  "BANDO", "BANJO", "BANKA", "BANYO", "BARAJ", "BARET", "BARIŞ", "BAROK", "BARON", "BARUT", 
-  "BASEN", "BASIK", "BASIM", "BASIN", "BASİT", "BASKI", "BASMA", "BAŞAK", "BAŞKA", "BAŞLI", 
-  "BATAK", "BATIK", "BATIL", "BATIN", "BATIS", "BAVUL", "BAYAN", "BAYAT", "BAYIR", "BAZEN", 
-  "BAZİK", "BEBEK", "BEDEL", "BEDEN", "BEKAS", "BEKÇİ", "BELDE", "BELGE", "BELGİ", "BELKİ", 
-  "BELLİ", "BEMOL", "BENCE", "BENEK", "BENİZ", "BENLİ", "BERAT", "BERİL", "BESİN", "BESTE", 
-  "BEŞİK", "BETER", "BETİK", "BETİM", "BETON", "BEYAN", "BEYAZ", "BEYİN", "BEYİT", "BIÇAK", 
-  "BIÇKİ", "BIYIK", "BİBER", "BİÇİM", "BİÇME", "BİDON", "BİLEŞ", "BİLET", "BİLYE", "BİNDİ", 
-  "BİNEK", "BİRAZ", "BİRER", "BİRKA", "BİRLİ", "BİTİK", "BİTİM", "BİZCE", "BİZİM", "BLOKE", 
-  "BOBİN", "BOCUK", "BOĞAZ", "BOĞUM", "BOĞUŞ", "BOHÇA", "BOMBA", "BORAN", "BORSA", "BOYAR", 
-  "BOYCA", "BOYUT", "BOZMA", "BOZUK", "BOZUM", "BÖLGE", "BÖLME", "BÖLÜM", "BÖREK", "BRANŞ", 
-  "BRONZ", "BUCAK", "BUÇUK", "BUHAR", "BUKET", "BULGU", "BULMA", "BULUŞ", "BULUT", "BUNAK", 
-  "BUNCA", "BUNUŞ", "BURSA", "BURSÜ", "BURUK", "BURUN", "BUŞON", "BUTİK", "BUTON", "BUYUR", 
-  "BUZUL", "BÜCÜR", "BÜKÜK", "BÜKME", "BÜKÜM", "BÜNYE", "BÜSTE", "BÜTÇE", "BÜTÜN", "BÜYÜK", 
-  "CEKET", "CELAL", "CEMİL", "CENAP", "CEVAP", "CEVİZ", "CEZVE", "CIBIL", "CİCİM", "CİCİK", 
-  "CİCİŞ", "CİHAT", "CİHAZ", "CILKI", "CİNSİ", "CİRİT", "CİSİM", "CİVAR", "CIZIK", "CİZYE", 
-  "COŞKU", "COŞMA", "CÜCÜK", "CÜRET", "CÜSSE", "ÇAKIL", "ÇAKIR", "ÇALGI", "ÇAMAŞ", "ÇAMLI", 
-  "ÇAMUR", "ÇANAK", "ÇANDI", "ÇANLI", "ÇANTA", "ÇAPAK", "ÇAPLI", "ÇAPMA", "ÇAPUT", "ÇARDA", 
-  "ÇARKA", "ÇARKI", "ÇARŞI", "ÇASAN", "ÇATAL", "ÇATIK", "ÇATIŞ", "ÇATMA", "ÇAVLI", "ÇAVMA", 
-  "ÇAYAN", "ÇAYCI", "ÇAYLI", "ÇEÇEN", "ÇEHRE", "ÇEKİÇ", "ÇEKİK", "ÇEKİM", "ÇEKME", "ÇELEB", 
-  "ÇELİK", "ÇELİM", "ÇELLO", "ÇELTİK", "ÇEMEZ", "ÇEMEN", "ÇEPER", "ÇEŞİT", "ÇEŞME", "ÇETİN", 
-  "ÇEVİK", "ÇEVİR", "ÇEVRE", "ÇEYİZ", "ÇIBAN", "ÇIDAM", "ÇIKAR", "ÇIKIK", "ÇIKIM", "ÇIKIN", 
-  "ÇIKIŞ", "ÇIKIT", "ÇIKMA", "ÇINAR", "ÇINGI", "ÇIRAĞ", "ÇIRAK", "ÇIRPI", "ÇITAK", "ÇIVMA", 
-  "ÇİZER", "ÇİZGİ", "ÇİZİK", "ÇİZİM", "ÇİZME", "ÇOBAN", "ÇOCUK", "ÇOKAL", "ÇOLPA", "ÇOMAK", 
-  "ÇOMAR", "ÇORAP", "ÇORBA", "ÇORLU", "ÇOTUK", "ÇÖĞME", "ÇÖKEL", "ÇÖKEK", "ÇÖKÜK", "ÇÖKÜM", 
-  "ÇÖKÜŞ", "ÇÖKME", "ÇÖMÇE", "ÇÖMEZ", "ÇÖMME", "ÇÖPLÜ", "ÇÖRÜŞ", "ÇÖZME", "ÇÖZÜK", "ÇÖZÜM", 
-  "ÇÖZÜŞ", "ÇUBUK", "ÇUKOR", "ÇUKUR", "ÇULCU", "ÇULLU", "ÇULHA", "ÇUPRA", "ÇUŞKA", "ÇÜÇEN", 
-  "ÇÜNKÜ", "ÇÜRÜK", "DAĞCI", "DAĞLI", "DAHİL", "DAİRE", "DAİMİ", "DAKİK", "DALAK", "DALGA", 
-  "DALIŞ", "DALLI", "DALSI", "DAMAK", "DAMAR", "DAMAT", "DAMLA", "DANCA", "DANIŞ", "DARBE", 
-  "DARCA", "DARIL", "DARJI", "DAVET", "DAVUL", "DAVYA", "DAYAK", "DEBBE", "DEBİL", "DEFİN", 
-  "DEFNE", "DEKAR", "DEKOR", "DELGİ", "DELİK", "DELİL", "DELME", "DEMCİ", "DEMET", "DEMİN", 
-  "DEMİR", "DEMLİ", "DEMRE", "DENEK", "DENET", "DENGE", "DENİZ", "DENME", "DERBİ", "DERGİ", 
-  "DERİK", "DERİN", "DERME", "DERPİ", "DERYA", "DESEN", "DESTE", "DEŞİK", "DEŞME", "DEVAM", 
-  "DEVCE", "DEVİM", "DEVİR", "DEVRE", "DEYİM", "DİKEY", "DİKÇE", "DİKEÇ", "DİKİM", "DİKİŞ", 
-  "DİKİT", "DİKME", "DİKSE", "DİLDO", "DİLEK", "DİLİM", "DİLİŞ", "DİLME", "DİLSI", "DİMAĞ", 
-  "DİNAR", "DİNCE", "DİNCİ", "DİNEK", "DİNGİ", "DİNGO", "DİNİK", "DİNİŞ", "DİNME", "DİPLİ", 
-  "DİREK", "DİREN", "DİREŞ", "DİRİG", "DİRİL", "DİRİM", "DİSKO", "DİŞÇİ", "DİŞLİ", "DİŞİL", 
-  "DİTME", "DİVAL", "DİVAN", "DİVİK", "DİVİT", "DİYAR", "DİYET", "DİYEZ", "DİYOT", "DİZEK", 
-  "DİZEL", "DİZGİ", "DİZİK", "DİZİM", "DİZİŞ", "DİZME", "DOBRA", "DOĞAÇ", "DOĞAL", "DOĞAN", 
-  "DOĞMA", "DOĞRU", "DOĞUŞ", "DOKUM", "DOKUZ", "DOLAK", "DOLAM", "DOLAR", "DOLAY", "DOLGU", 
-  "DOLMA", "DOLUM", "DOLUŞ", "DOMUZ", "DONAM", "DONLU", "DONMA", "DONUK", "DONUT", "DORSE", 
-  "DORUK", "DORUM", "DOSYA", "DOYGU", "DOYUM", "DOYUŞ", "DOYMA", "DÖLEK", "DÖLÜT", "DÖNEÇ", 
-  "DÖNEK", "DÖNEL", "DÖNEM", "DÖNÜŞ", "DÖNME", "DÖPER", "DÖŞEK", "DÖŞEM", "DÖŞLÜ", "DÖŞME", 
-  "DÖVİZ", "DÖVÜŞ", "DÖVME", "DRAJE", "DRAMA", "DRAMI", "DREAJ", "DRENÇ", "DUACI", "DUALI", 
-  "DUBAR", "DUBLE", "DUDAK", "DUHUL", "DULDA", "DULLU", "DUMAN", "DUMUR", "DURAK", "DURAL", 
-  "DURAÇ", "DURGU", "DURMA", "DURUK", "DURUM", "DURUŞ", "DUŞAK", "DUŞLU", "DUTÇU", "DUTLU", 
-  "DUVAK", "DUVAR", "DUYAR", "DUYGU", "DUYMA", "DUYUM", "DUYUŞ", "DÜBEL", "DÜBEŞ", "DÜÇAR", 
-  "DÜDEN", "DÜDÜK", "DÜGAH", "DÜĞME", "DÜĞÜM", "DÜĞÜN", "DÜMEN", "DÜNİT", "DÜNKÜ", "DÜRPÜ", 
-  "DÜRİŞ", "DÜRME", "DÜRTÜ", "DÜRZİ", "DÜSEN", "DÜŞES", "DÜŞÇÜ", "DÜŞEY", "DÜŞÜK", "DÜŞÜN", 
-  "DÜŞÜŞ", "DÜŞME", "DÜVEL", "DÜVEN", "DÜVEÇ", "DÜZCE", "DÜZEM", "DÜZEN", "DÜZEY", "DÜZGÜ", 
-  "DÜZME", "DÜZÜK", "EBEDİ", "EDALI", "EDEBİ", "EFLAK", "EFKAR", "EFSUS", "EGZOZ", "EĞRET", 
-  "EĞRİK", "EĞRİM", "EKİCİ", "EKLEM", "EKOSE", "EKRAN", "EKSEN", "EKSER", "EKSİK", "EKSİN", 
-  "ELBET", "ELCİK", "ELDEN", "ELEME", "ELGİN", "ELMAS", "ELVAN", "EMARE", "EMCİK", "EMLAK", 
-  "EMLİK", "EMPAT", "EMSAL", "EMTİA", "ENAYİ", "ENDER", "ENFES", "ENGEL", "ENGİN", "ENKAZ", 
-  "ENLEM", "ENSAR", "ENSEL", "ENSİZ", "ENTEL", "ENZİM", "ERBAP", "ERCİŞ", "ERDEK", "ERDEM", 
-  "ERDEN", "ERDİŞ", "ERGEN", "ERGİN", "ERİKA", "ERİME", "ERİNÇ", "ERKAN", "ERKEK", "ERKEN", 
-  "ERKİN", "ERLİK", "ERMEK", "ERMİŞ", "EROİN", "ERSİZ", "ERZİN", "ESAME", "ESASİ", "ESHAM", 
-  "ESİRE", "ESKİL", "ESMEK", "ESNAF", "ESNEK", "ESPRİ", "ESRAR", "ESRİK", "EŞARP", "EŞSİZ", 
-  "ETÇİL", "ETENE", "ETFAL", "ETKİN", "ETLİK", "ETMEK", "ETNİK", "EVLAT", "EVRAK", "EVREN", 
-  "EVRİM", "EVSEL", "EVYE", "EYLEM", "EYLÜL", "EYYUB", "EZBER", "EZİCİ", "EZMEK", "FAHİŞ", 
-  "FAKİR", "FALAN", "FANTA", "FARAŞ", "FARZI", "FATİH", "FATSA", "FAYDA", "FAZIL", "GALİP", 
-  "GALON", "GAMZE", "GARİP", "GAVAT", "GAYRİ", "GEBEŞ", "GEBRE", "GEÇÇE", "GEÇEN", "GELİN", 
-  "GELİR", "GELME", "GENİŞ", "GEREK", "GEVRE", "GİZEM", "GİZLİ", "GÖĞÜS", "GÖLGE", "GÖNÜL", 
-  "GÖREV", "GÖRME", "GÖRÜM", "GÖRÜŞ", "GÜBRE", "GÜÇLÜ", "GÜLLÜ", "GÜLME", "GÜLÜŞ", "GÜMÜŞ", 
-  "GÜNAH", "GÜNCE", "GÜNDÜ", "GÜNEŞ", "GÜNEY", "GÜNLÜ", "GÜVEN", "GÜZEL", "GÜZÜN", "HABİP", 
-  "HABİL", "HACİM", "HADİŞ", "HAFIZ", "HAFTA", "HAKİM", "HALAT", "HALEF", "HALİS", "ILGIN", 
-  "ILICA", "ILIMA", "IRAKI", "IRGAT", "İBARE", "İBRAZ", "İBRET", "İCBAR", "İÇLEM", "İÇLİK", 
-  "İÇSEL", "İÇTEN", "İDAME", "İFADE", "İFFET", "İLAHE", "İLAHİ", "İLANİ", "İLAVE", "İLGEÇ", 
-  "İLHAM", "İLKAN", "İLKER", "İLKİN", "İLLEK", "İLLET", "İLMİK", "İLYAS", "İMECE", "İMKAN", 
-  "İMREK", "İMREN", "İMROZ", "İMSAK", "İNANÇ", "İNCİL", "İNCİR", "İNCEK", "İNCİK", "İNDİS", 
-  "İNFAL", "İNKAR", "İNLİK", "İNSAF", "İNSAN", "İNTAN", "İPLİK", "İPTAL", "İPUCU", "İRADE", 
-  "İRADİ", "İRFAN", "İRİCE", "İRİLİ", "İRKME", "IRMAK", "ISLAH", "ISLAK", "ISLIK", "İSRAF", 
-  "İSTEK", "İSTEM", "İSVEÇ", "İTHAL", "İTHAM", "İTİCİ", "İTİNA", "İTMEK", "İVEDİ", "İVMEK", 
-  "IYICE", "İZAFİ", "İZLEM", "JARSE", "JELOZ", "JETON", "JİKLE", "JİLET", "JOKER", "JOKEY", 
-  "JÜRİŞ", "JÜTEK", "KABLO", "KABUK", "KABUL", "KABUS", "KAÇAK", "KAÇIK", "KADAR", "KADEH", 
-  "KADER", "KAĞIT", "KAHVE", "KALEM", "KASIM", "KAŞIK", "KAYGI", "KAYIK", "KAYIP", "KAYIT", 
-  "KAZAN", "KAZIK", "KEMAL", "KEMİK", "KENAR", "KENDİ", "KEPEK", "KESER", "KESİK", "KESİM", 
-  "KESİN", "KESİT", "KEYİF", "KILIF", "KILIK", "KIRIK", "KIRIM", "KISIM", "KISIR", "KISIT", 
-  "KİBAR", "KİLİM", "KİLİT", "KİMYA", "KİRAZ", "KİRLİ", "KİTAP", "KIYAS", "KIYIM", "KIYMA", 
-  "KOLAY", "KOLEJ", "KOLLU", "KOLON", "KOMŞU", "KONAK", "KONDU", "KONUK", "KONUM", "KONUT", 
-  "KOPYA", "KORKU", "KORNA", "KORUN", "KOŞUL", "KOŞUT", "KOVAN", "KOYUN", "KÖMÜR", "KÖPEK", 
-  "KÖPRÜ", "KÖPÜK", "KÖRPE", "KUDUZ", "KULAK", "KULÜP", "KUMAR", "KUMAŞ", "KUMRU", "KUPON", 
-  "KUPÜR", "KURAK", "KURAL", "KURAM", "KURAN", "KURGU", "KURUM", "KUZEN", "KUZEY", "KÜÇÜK", 
-  "KÜLAH", "KÜLÇE", "KÜMES", "KÜNYE", "KÜSME", "KÜTÜK", "LAÇİN", "LADİN", "LAFIZ", "LAFZİ", 
-  "LAGÜN", "LAHİT", "LAHOR", "LAHUT", "LAKAP", "LAKİN", "MABAT", "MABET", "MACAR", "MACUN", 
-  "MADAM", "MADDE", "MADDİ", "MADEM", "MADEN", "MADER", "MAHAL", "MAHİR", "MAHUR", "MAHYA", 
-  "MAKAS", "MAKET", "MAKRO", "MAKUL", "MALİK", "MAMUL", "MAMUT", "MANAV", "MANDA", "MANGO", 
-  "MANTI", "MARKA", "MARTI", "MARUF", "MARUL", "MASAL", "MASAT", "MASKE", "MASUM", "MATEM", 
-  "MAVİŞ", "MAYIS", "MAZOT", "MAZUR", "MEBUS", "MECAL", "MECRA", "MEDET", "MEHDİ", "MEKAN", 
-  "MEKİK", "MELEK", "MELİK", "MEMUR", "MENFİ", "MENŞE", "MERAK", "MERAM", "MERCİ", "MERİH", 
-  "MERMİ", "MESAJ", "MESAİ", "MESEL", "MESUT", "MEŞRU", "METAL", "METAN", "METİN", "METOT", 
-  "METRE", "METRO", "MEVLA", "MEVZİ", "MEVZU", "MEYİL", "MEYVE", "MEZAR", "MEZAT", "MEZRA", 
-  "MEZUN", "MIDIK", "MİDYE", "MİKRO", "MİLAT", "MİLİM", "MİLİS", "MİLLİ", "MİMAR", "MİMİK", 
-  "MİNİK", "MİNÖR", "MİRAÇ", "MİRAS", "MİSAL", "MİSİL", "MISRA", "MİYOP", "MİZAH", "MİZAN", 
-  "MODEL", "MODEM", "MODÜL", "MOĞOL", "MOLOZ", "MOTOR", "MOTİF", "MUCİT", "MUDİL", "MUĞLA", 
-  "MUHAL", "MUHİT", "MUKİM", "MUMLU", "MUMYA", "MUNİS", "MURAT", "MUTLU", "MUZİP", "MUZUR", 
-  "MÜDÜR", "MÜFTÜ", "MÜHİM", "MÜHÜR", "MÜJDE", "MÜMİN", "MÜZİK", "NABIZ", "NACAK", "NADAN", 
-  "NADAS", "NADİM", "NADİR", "NAFİZ", "NAFTA", "NAĞME", "NAKİL", "NAKİT", "NAKIŞ", "NAKLİ", 
-  "NAMLU", "NAMUS", "NANİK", "NARİN", "NASIL", "NASİP", "NASIR", "NAZAR", "NAZİK", "NAZIM", 
-  "NAZIR", "NAZLI", "NEBZE", "NEDEN", "NEFES", "NEFİS", "NEHİR", "NEMLİ", "NESİL", "NESİR", 
-  "NESNE", "NEYSE", "NİCEL", "NİÇİN", "NİFAK", "NİKAH", "NİKEL", "NİMET", "NİNNİ", "NİSAN", 
-  "NİŞAN", "NİTEL", "NİYAZ", "NİYET", "NİZAM", "NOHUT", "NOKTA", "NOTER", "NÖBET", "NÖRON", 
-  "NÜFUS", "NÜFUZ", "NÜKTE", "OBALI", "OBRUK", "ODACI", "ODALI", "ODSUZ", "OFLAZ", "OFSET", 
-  "OJELİ", "OKAPİ", "OKLUK", "ÖBÜRÜ", "ÖDLEK", "ÖDÜNÇ", "ÖĞREN", "ÖĞREK", "ÖLÇEK", "PABUÇ", 
-  "PAÇAL", "PAÇOZ", "PAKET", "PALAŞ", "PALET", "PALTO", "PAMPA", "PAMUK", "PANİK", "PARÇA", 
-  "PARKA", "PARKE", "PASAJ", "PASAK", "PASLI", "PASTA", "PATEN", "PATİK", "PAZAR", "PAZEN", 
-  "PEDAL", "PELTE", "PELÜŞ", "PEMBE", "PENÇE", "PENYE", "PERDE", "PERON", "PEŞİN", "PEYDA", 
-  "PIHTI", "PINAR", "PIRTI", "PİLOT", "PİPET", "PİŞİK", "PİŞME", "PİYAZ", "PİYON", "PİZZA", 
-  "PLAKA", "PLASE", "PLATO", "POŞET", "PUDRA", "PUNTO", "PUSLU", "PUSET", "PÜRÜZ", "RADAR", 
-  "RADYO", "RAĞME", "RAHAT", "RAHİM", "RAHİP", "RAHLE", "RAHME", "RAKAM", "RAKET", "SABAH", 
-  "SABAN", "SABAT", "SABIK", "SABIR", "SABİT", "SABUH", "SABUN", "SABUR", "SACAK", "SAÇAK", 
-  "SAÇIK", "SAÇLI", "SAÇMA", "SADAK", "SADET", "SADIK", "SADIR", "SADME", "SAFÇA", "SAFER", 
-  "SAFHA", "SAFİR", "SAFRA", "SAĞCI", "SAĞIM", "SAĞIN", "SAĞIR", "SAĞMA", "SAĞRI", "SAHAF", 
-  "SAHAN", "SAHİH", "SAHİL", "SAHİP", "SAHNE", "SAHRA", "SAHRE", "SAHTE", "SAHUR", "SAİKA", 
-  "SAKAF", "SAKAK", "SAKAL", "SAKAR", "SAKAT", "SAKIF", "SAKIK", "SAKIM", "SAKIN", "SAKIZ", 
-  "SAKİL", "SAKİM", "SAKİN", "SAKİT", "SAKLI", "SALAH", "SALAK", "SALAM", "SALAŞ", "SALAT", 
-  "SALCI", "SALÇA", "SALEP", "SALGI", "SALIK", "SALİL", "SALİM", "SALİP", "SALLI", "SALMA", 
-  "SALON", "SALOZ", "SALPA", "SALSA", "SALTO", "SALUR", "SALYA", "SAMAN", "SAMBA", "SANAL", 
-  "SANAT", "SANCI", "SANDE", "SANEM", "SANGI", "SANIK", "SANIŞ", "SANKİ", "SANLI", "SANMA", 
-  "SANSA", "SAPAK", "SAPAN", "SAPIK", "SAPIŞ", "SAPLI", "SAPMA", "SARAÇ", "SARAK", "SARAT", 
-  "SARAY", "SARGI", "SARIK", "SARIM", "SARIN", "SARIŞ", "SARIZ", "SARİG", "SARİH", "SARMA", 
-  "SARPA", "SARPI", "SATEN", "SATHA", "SATHI", "SATIM", "SATIN", "SATIR", "SATIŞ", "SATMA", 
-  "SAUNA", "SAVAÇ", "SAVAK", "SAVAN", "SAVAŞ", "SAVAT", "SAVCA", "SAVCI", "SAVLA", "SAVMA", 
-  "SAVUR", "SAYFA", "SAYGI", "SAYIM", "SAYIN", "SAYIŞ", "SAYMA", "SAYRİ", "SAZAK", "SAZAN", 
-  "SAZCI", "SAZLI", "SEANS", "SEBAT", "SEBEB", "SEBEP", "SEBİL", "SEBZE", "SECDE", "SEÇİM", 
-  "SEÇİŞ", "SEÇME", "SEDEF", "SEDİR", "SEDYE", "SEFER", "SEFİH", "SEFİL", "SELAM", "SELEF", 
-  "SELEK", "SELEN", "SELİM", "SELİS", "SELVA", "SELVİ", "SEMAH", "SEMAN", "SEMEÇ", "SEMEN", 
-  "SEMER", "SEMİH", "SEMİZ", "SENCE", "SENEK", "SENET", "SENİR", "SENİT", "SEPEK", "SEPET", 
-  "SEPİY", "SEHPA", "SERAK", "SERAP", "SERÇE", "SEREN", "SERGİ", "SERİK", "SERİM", "SERİN", 
-  "SERİŞ", "SERME", "SERUM", "SERVİ", "SESÇİ", "SESLİ", "SETER", "SETIK", "SETİM", "SETİR", 
-  "SETRE", "SEVAB", "SEVAP", "SEVDA", "SEVEÇ", "SEVGİ", "SEVİM", "SEVİR", "SEVİŞ", "SEVME", 
-  "SEYEK", "SEYİR", "SEYİS", "SEYİT", "SEZGİ", "SEZİŞ", "SEZME", "SEZON", "SICAK", "SIÇAN", 
-  "SIÇMA", "SIFAT", "SIFIR", "SIĞIN", "SIĞIR", "SIĞMA", "SIHHİ", "SIHRİ", "SIKÇA", "SIKIM", 
-  "SIKIN", "SIKIT", "SIKIŞ", "SIKMA", "SIMAK", "SINAI", "SINAV", "SINDI", "SINIK", "SINIR", 
-  "SINIŞ", "SINMA", "SIPKA", "SIRÇA", "SIRIK", "SIRIM", "SIRLI", "SIRMA", "SISKA", "SITMA", 
-  "SİVAÇ", "SIVIK", "SIVİŞ", "SIVMA", "SIYGA", "SIZAK", "SIZIŞ", "SIZMA", "SİBİB", "SİBİP", 
-  "SİCİL", "SİCİM", "SİDİK", "SİFİN", "SİFON", "SİGAR", "SİĞİL", "SİHİR", "SİİRT", "SİKKE", 
-  "SİLAH", "SİLAJ", "SİLGİ", "SİLİK", "SİLİS", "SİLİŞ", "SİLKİ", "SİLME", "SİLOA", "SİMAV", 
-  "SİMGE", "SİMİT", "SİMYA", "SİNAL", "SİNER", "SİNİK", "SİNİR", "SİNİŞ", "SİNLE", "SİNME", 
-  "SİNOP", "SİNSİ", "SİNÜS", "SİPER", "SİPSİ", "SİREN", "SİRKE", "SİRMO", "SİROZ", "SİRTO", 
-  "SİSLİ", "SİTEM", "SİTİL", "SİVAS", "SİVİL", "SİVRİ", "SİYAH", "SİYAK", "SİYAM", "SİYEK", 
-  "SİYER", "SİYME", "SİZCE", "SKALA", "SKİNK", "SKODA", "SLAYT", "SOBAÇ", "SOBRA", "SOCCU", 
-  "SODAÇ", "SODAL", "SODYO", "SOFRA", "SOFTA", "SOĞAN", "SOĞUK", "SOKAK", "SOKET", "SOKUM", 
-  "SOKUR", "SOKUŞ", "SOKMA", "SOLAÇ", "SOLAK", "SOLCU", "SOLUK", "SOLUŞ", "SOLMA", "SOMAK", 
-  "SOMAL", "SOMON", "SOMUN", "SOMUT", "SOMYA", "SONAR", "SONAT", "SONDA", "SONLU", "SONRA", 
-  "SONCU", "SOPLI", "SOPPU", "SORAK", "SORGU", "SORİT", "SORUM", "SORUN", "SORUŞ", "SORMA", 
-  "SOSİS", "SOYKA", "SOYLU", "SOYUM", "SOYUŞ", "SOYUT", "SOYMA", "SÖĞÜŞ", "SÖĞÜT", "SÖKEL", 
-  "SÖKÜK", "SÖKÜM", "SÖKÜN", "SÖKÜŞ", "SÖKME", "SÖLOM", "SÖNME", "SÖNÜK", "SÖVÜŞ", "SÖVME", 
-  "SÖZCÜ", "SÖZLÜ", "SÖZEL", "SÖZMA", "SPADA", "SPAZM", "SPERM", "SPEYM", "SPİKA", "STANT", 
-  "START", "STATÜ", "STENO", "STERG", "STERİ", "STİLO", "STOKA", "STOKİ", "STORA", "STRAS", 
-  "STRES", "SUARE", "SUBAS", "SUBAY", "SUBRA", "SUCİY", "SUÇLU", "SUDAK", "SUDAN", "SUFLE", 
-  "SUKUT", "SULAK", "SULUK", "SUMAK", "SUNAK", "SUNGU", "SUNTA", "SUNUM", "SUNUŞ", "SUNMA", 
-  "SUOKU", "SUPAP", "SURAT", "SURET", "SURUÇ", "SUSAK", "SUSAM", "SUSKU", "SUSUZ", "SUSUŞ", 
-  "SUSMA", "SUTAŞ", "SUTLU", "SUVAT", "SUVLA", "SUYUK", "SÜBEK", "SÜCUT", "SÜĞME", "SÜKUN", 
-  "SÜKUT", "SÜLUK", "SÜLÜN", "SÜLÜS", "SÜMER", "SÜMEY", "SÜMÜK", "SÜNGÜ", "SÜNME", "SÜNNİ", 
-  "SÜPER", "SÜRAT", "SÜREÇ", "SÜREK", "SÜREN", "SÜRFE", "SÜRGÜ", "SÜRME", "SÜRRE", "SÜRÜÇ", 
-  "SÜRÜM", "SÜRÜŞ", "SÜSEN", "SÜSLÜ", "SÜSME", "SÜTÇÜ", "SÜTLÜ", "SÜTUN", "SÜVEN", "SÜVME", 
-  "SÜYEK", "SÜYÜM", "SÜZGÜ", "SÜZÜK", "SÜZÜŞ", "SÜZME", "ŞABAN", "ŞAFAK", "ŞAHAP", "ŞAHIS", 
-  "ŞAHİN", "ŞAHİT", "ŞAHNE", "ŞAHSİ", "ŞAİBE", "TABAK", "TABAN", "TABİP", "TABİR", "TABLA", 
-  "TABLO", "TABUR", "TABUT", "TACİL", "TARİF", "TARİH", "TARLA", "TASAR", "TASMA", "TAŞÇI", 
-  "TAŞIT", "TAŞLI", "TAŞMA", "TATİL", "TATLI", "TAVAN", "TAVIR", "TAVİZ", "TAVLA", "TAYİN", 
-  "TEKEL", "TEKER", "TEKİL", "TEKİN", "TEKİR", "TEKNE", "TELAŞ", "TELİF", "TEMAS", "TEMEL", 
-  "TEMİZ", "TEMPO", "TENHA", "TENİS", "TEPSİ", "TERAS", "TERFİ", "TERİM", "TERLİ", "TERZİ", 
-  "TESİR", "TESİS", "TESTİ", "TEYZE", "TEZAT", "TIBBİ", "TIFIL", "TIKIZ", "TIMAR", "TİLKİ", 
-  "TİPİK", "TİRAJ", "TİTRE", "TOHUM", "TOKAT", "TOKLU", "TOMAR", "TONAJ", "TONER", "TONLU", 
-  "TOPAÇ", "TOPAL", "TOPÇU", "TOPLA", "TOPLU", "TOPUZ", "TORBA", "TORUN", "TOSUN", "TOTAL", 
-  "TOTEM", "TÖREN", "TÖRPÜ", "TRAFO", "TRANŞ", "TRİKO", "TUFAN", "TUGAY", "TUĞLA", "TUĞRA", 
-  "TULUM", "TURAN", "TURBO", "TURNA", "TURNE", "TURŞU", "TUTAK", "TUTAM", "TUTAR", "TUTKU", 
-  "TUTMA", "TUTUM", "TUTUŞ", "TUZLA", "TUZLU", "TÜFEK", "TÜMCE", "TÜMEL", "TÜMEN", "TÜMÖR", 
-  "TÜNEK", "TÜNEL", "TÜREV", "TÜRKÜ", "TÜRLÜ", "TÜTSÜ", "TÜTÜN", "TÜYLÜ", "UCUBE", "UÇARI", 
-  "UÇSUZ", "UÇUCU", "UFRAK", "UFKUN", "ULEMA", "ULUFE", "ÜCRET", "ÜÇGEN", "ÜÇLÜK", "ÜFLEÇ", 
-  "ÜMERA", "ÜNİTE", "ÜNLEM", "ÜRSEK", "VAGON", "VAHİM", "VAHİT", "VAHŞİ", "VAKAR", "VAKIA", 
-  "VAKIF", "VAŞAK", "YAFTA", "YAĞCI", "YAĞIŞ", "YAĞLI", "YAĞMA", "YALAN", "YALAZ", "YALIÇ", 
-  "YALIM", "YALIN", "ZABİT", "ZAFER", "ZAĞCI", "ZAHİD", "ZAHİR", "ZALİM", "ZAMAN", "ZAMBAK", 
-  "ZAMİR", "ZANLI","NİĞDE","TAHTA"
-]
-        ]; 
+
+        const KELIMELER = [
+            "ABAZA", "ABDAL", "ABİDE", "ABONE", "ACELE", "ACEMİ", "AÇLIK", "AÇMAZ", "ADALE", "ADALI",
+            "ADAMA", "ADAMI", "ADRES", "AFGAN", "AFİŞE", "AFYON", "AĞLAK", "AHBAP", "AHENK", "AHİZE",
+            "AHLAK", "AHLAT", "AHMET", "AHŞAP", "AHVAL", "AİDAT", "AJANS", "AKICI", "AKORT",
+            "AKRAN", "AKREP", "AKSAK", "AKSAM", "AKŞAM", "AKSON", "ALACA", "ALAKA", "ALARM", "ALBAY",
+            "ALBÜM", "ALÇAK", "ALENİ", "ALEVİ", "ALICI", "ALİZE", "ALKIM", "ALKOL", "ALMAN", "ALTIN",
+            "ALTIZ", "AMBAR", "AMİGO", "AMORF", "AMPER", "AMPUL", "ANANE", "ANKET", "ANLIK", "ANTEP",
+            "ANTET", "ANTİK", "APORT", "APOTR", "APRON", "ARABA", "ARACI", "ARAMA", "ARAZİ",
+            "ARDIÇ", "ARENA", "ARICI", "ARİFE", "ARIZA", "ARSIZ", "ARŞİV", "ARTIK", "ASALET", "ASKER",
+            "ASLAN", "ASTAR", "ASTIM", "AŞAMA", "AŞEVİ", "AŞICI", "AŞINA", "ATAŞE", "ATICI", "ATLAS",
+            "ATLET", "AVANS", "AVARE", "AVİZE", "AYDIN", "AYGIR", "AYLAK", "AYLIK", "AYRAN", "AYRIÇ",
+            "AYRIK", "AYRIM", "AYRIT", "AZAMİ", "AZİZE", "AZMAN", "BACAK", "BADEM", "BAGAJ", "BAGET",
+            "BAĞCI", "BAĞIŞ", "BAĞLI", "BAHAR", "BAHÇE", "BAHİR", "BAHİS", "BAKAM", "BAKIM", "BAKIR",
+            "BAKIŞ", "BAKLA", "BALAT", "BALCI", "BALET", "BALIK", "BALON", "BALTA", "BALYA", "BAMYA",
+            "BANDO", "BANJO", "BANKA", "BANYO", "BARAJ", "BARET", "BARIŞ", "BAROK", "BARON", "BARUT",
+            "BASEN", "BASIK", "BASIM", "BASIN", "BASİT", "BASKI", "BASMA", "BAŞAK", "BAŞKA", "BAŞLI",
+            "BATAK", "BATIK", "BATIL", "BATIN", "BATIS", "BAVUL", "BAYAN", "BAYAT", "BAYIR", "BAZEN",
+            "BAZİK", "BEBEK", "BEDEL", "BEDEN", "BEKAS", "BEKÇİ", "BELDE", "BELGE", "BELGİ", "BELKİ",
+            "BELLİ", "BEMOL", "BENCE", "BENEK", "BENİZ", "BENLİ", "BERAT", "BERİL", "BESİN", "BESTE",
+            "BEŞİK", "BETER", "BETİK", "BETİM", "BETON", "BEYAN", "BEYAZ", "BEYİN", "BEYİT", "BIÇAK",
+            "BIÇKİ", "BIYIK", "BİBER", "BİÇİM", "BİÇME", "BİDON", "BİLEŞ", "BİLET", "BİLYE", "BİNDİ",
+            "BİNEK", "BİRAZ", "BİRER", "BİRKA", "BİRLİ", "BİTİK", "BİTİM", "BİZCE", "BİZİM", "BLOKE",
+            "BOBİN", "BOCUK", "BOĞAZ", "BOĞUM", "BOĞUŞ", "BOHÇA", "BOMBA", "BORAN", "BORSA", "BOYAR",
+            "BOYCA", "BOYUT", "BOZMA", "BOZUK", "BOZUM", "BÖLGE", "BÖLME", "BÖLÜM", "BÖREK", "BRANŞ",
+            "BRONZ", "BUCAK", "BUÇUK", "BUHAR", "BUKET", "BULGU", "BULMA", "BULUŞ", "BULUT", "BUNAK",
+            "BUNCA", "BUNUŞ", "BURSA", "BURSÜ", "BURUK", "BURUN", "BUŞON", "BUTİK", "BUTON", "BUYUR",
+            "BUZUL", "BÜCÜR", "BÜKÜK", "BÜKME", "BÜKÜM", "BÜNYE", "BÜSTE", "BÜTÇE", "BÜTÜN", "BÜYÜK",
+            "CEKET", "CELAL", "CEMİL", "CENAP", "CEVAP", "CEVİZ", "CEZVE", "CIBIL", "CİCİM", "CİCİK",
+            "CİCİŞ", "CİHAT", "CİHAZ", "CILKI", "CİNSİ", "CİRİT", "CİSİM", "CİVAR", "CIZIK", "CİZYE",
+            "COŞKU", "COŞMA", "CÜCÜK", "CÜRET", "CÜSSE", "ÇAKIL", "ÇAKIR", "ÇALGI", "ÇAMAŞ", "ÇAMLI",
+            "ÇAMUR", "ÇANAK", "ÇANDI", "ÇANLI", "ÇANTA", "ÇAPAK", "ÇAPLI", "ÇAPMA", "ÇAPUT", "ÇARDA",
+            "ÇARKA", "ÇARKI", "ÇARŞI", "ÇASAN", "ÇATAL", "ÇATIK", "ÇATIŞ", "ÇATMA", "ÇAVLI", "ÇAVMA",
+            "ÇAYAN", "ÇAYCI", "ÇAYLI", "ÇEÇEN", "ÇEHRE", "ÇEKİÇ", "ÇEKİK", "ÇEKİM", "ÇEKME", "ÇELEB",
+            "ÇELİK", "ÇELİM", "ÇELLO", "ÇELTİK", "ÇEMEZ", "ÇEMEN", "ÇEPER", "ÇEŞİT", "ÇEŞME", "ÇETİN",
+            "ÇEVİK", "ÇEVİR", "ÇEVRE", "ÇEYİZ", "ÇIBAN", "ÇIDAM", "ÇIKAR", "ÇIKIK", "ÇIKIM", "ÇIKIN",
+            "ÇIKIŞ", "ÇIKIT", "ÇIKMA", "ÇINAR", "ÇINGI", "ÇIRAĞ", "ÇIRAK", "ÇIRPI", "ÇITAK", "ÇIVMA",
+            "ÇİZER", "ÇİZGİ", "ÇİZİK", "ÇİZİM", "ÇİZME", "ÇOBAN", "ÇOCUK", "ÇOKAL", "ÇOLPA", "ÇOMAK",
+            "ÇOMAR", "ÇORAP", "ÇORBA", "ÇORLU", "ÇOTUK", "ÇÖĞME", "ÇÖKEL", "ÇÖKEK", "ÇÖKÜK", "ÇÖKÜM",
+            "ÇÖKÜŞ", "ÇÖKME", "ÇÖMÇE", "ÇÖMEZ", "ÇÖMME", "ÇÖPLÜ", "ÇÖRÜŞ", "ÇÖZME", "ÇÖZÜK", "ÇÖZÜM",
+            "ÇÖZÜŞ", "ÇUBUK", "ÇUKOR", "ÇUKUR", "ÇULCU", "ÇULLU", "ÇULHA", "ÇUPRA", "ÇUŞKA", "ÇÜÇEN",
+            "ÇÜNKÜ", "ÇÜRÜK", "DAĞCI", "DAĞLI", "DAHİL", "DAİRE", "DAİMİ", "DAKİK", "DALAK", "DALGA",
+            "DALIŞ", "DALLI", "DALSI", "DAMAK", "DAMAR", "DAMAT", "DAMLA", "DANCA", "DANIŞ", "DARBE",
+            "DARCA", "DARIL", "DARJI", "DAVET", "DAVUL", "DAVYA", "DAYAK", "DEBBE", "DEBİL", "DEFİN",
+            "DEFNE", "DEKAR", "DEKOR", "DELGİ", "DELİK", "DELİL", "DELME", "DEMCİ", "DEMET", "DEMİN",
+            "DEMİR", "DEMLİ", "DEMRE", "DENEK", "DENET", "DENGE", "DENİZ", "DENME", "DERBİ", "DERGİ",
+            "DERİK", "DERİN", "DERME", "DERPİ", "DERYA", "DESEN", "DESTE", "DEŞİK", "DEŞME", "DEVAM",
+            "DEVCE", "DEVİM", "DEVİR", "DEVRE", "DEYİM", "DİKEY", "DİKÇE", "DİKEÇ", "DİKİM", "DİKİŞ",
+            "DİKİT", "DİKME", "DİKSE", "DİLDO", "DİLEK", "DİLİM", "DİLİŞ", "DİLME", "DİLSI", "DİMAĞ",
+            "DİNAR", "DİNCE", "DİNCİ", "DİNEK", "DİNGİ", "DİNGO", "DİNİK", "DİNİŞ", "DİNME", "DİPLİ",
+            "DİREK", "DİREN", "DİREŞ", "DİRİG", "DİRİL", "DİRİM", "DİSKO", "DİŞÇİ", "DİŞLİ", "DİŞİL",
+            "DİTME", "DİVAL", "DİVAN", "DİVİK", "DİVİT", "DİYAR", "DİYET", "DİYEZ", "DİYOT", "DİZEK",
+            "DİZEL", "DİZGİ", "DİZİK", "DİZİM", "DİZİŞ", "DİZME", "DOBRA", "DOĞAÇ", "DOĞAL", "DOĞAN",
+            "DOĞMA", "DOĞRU", "DOĞUŞ", "DOKUM", "DOKUZ", "DOLAK", "DOLAM", "DOLAR", "DOLAY", "DOLGU",
+            "DOLMA", "DOLUM", "DOLUŞ", "DOMUZ", "DONAM", "DONLU", "DONMA", "DONUK", "DONUT", "DORSE",
+            "DORUK", "DORUM", "DOSYA", "DOYGU", "DOYUM", "DOYUŞ", "DOYMA", "DÖLEK", "DÖLÜT", "DÖNEÇ",
+            "DÖNEK", "DÖNEL", "DÖNEM", "DÖNÜŞ", "DÖNME", "DÖPER", "DÖŞEK", "DÖŞEM", "DÖŞLÜ", "DÖŞME",
+            "DÖVİZ", "DÖVÜŞ", "DÖVME", "DRAJE", "DRAMA", "DRAMI", "DREAJ", "DRENÇ", "DUACI", "DUALI",
+            "DUBAR", "DUBLE", "DUDAK", "DUHUL", "DULDA", "DULLU", "DUMAN", "DUMUR", "DURAK", "DURAL",
+            "DURAÇ", "DURGU", "DURMA", "DURUK", "DURUM", "DURUŞ", "DUŞAK", "DUŞLU", "DUTÇU", "DUTLU",
+            "DUVAK", "DUVAR", "DUYAR", "DUYGU", "DUYMA", "DUYUM", "DUYUŞ", "DÜBEL", "DÜBEŞ", "DÜÇAR",
+            "DÜDEN", "DÜDÜK", "DÜGAH", "DÜĞME", "DÜĞÜM", "DÜĞÜN", "DÜMEN", "DÜNİT", "DÜNKÜ", "DÜRPÜ",
+            "DÜRİŞ", "DÜRME", "DÜRTÜ", "DÜRZİ", "DÜSEN", "DÜŞES", "DÜŞÇÜ", "DÜŞEY", "DÜŞÜK", "DÜŞÜN",
+            "DÜŞÜŞ", "DÜŞME", "DÜVEL", "DÜVEN", "DÜVEÇ", "DÜZCE", "DÜZEM", "DÜZEN", "DÜZEY", "DÜZGÜ",
+            "DÜZME", "DÜZÜK", "EBEDİ", "EDALI", "EDEBİ", "EFLAK", "EFKAR", "EFSUS", "EGZOZ", "EĞRET",
+            "EĞRİK", "EĞRİM", "EKİCİ", "EKLEM", "EKOSE", "EKRAN", "EKSEN", "EKSER", "EKSİK", "EKSİN",
+            "ELBET", "ELCİK", "ELDEN", "ELEME", "ELGİN", "ELMAS", "ELVAN", "EMARE", "EMCİK", "EMLAK",
+            "EMLİK", "EMPAT", "EMSAL", "EMTİA", "ENAYİ", "ENDER", "ENFES", "ENGEL", "ENGİN", "ENKAZ",
+            "ENLEM", "ENSAR", "ENSEL", "ENSİZ", "ENTEL", "ENZİM", "ERBAP", "ERCİŞ", "ERDEK", "ERDEM",
+            "ERDEN", "ERDİŞ", "ERGEN", "ERGİN", "ERİKA", "ERİME", "ERİNÇ", "ERKAN", "ERKEK", "ERKEN",
+            "ERKİN", "ERLİK", "ERMEK", "ERMİŞ", "EROİN", "ERSİZ", "ERZİN", "ESAME", "ESASİ", "ESHAM",
+            "ESİRE", "ESKİL", "ESMEK", "ESNAF", "ESNEK", "ESPRİ", "ESRAR", "ESRİK", "EŞARP", "EŞSİZ",
+            "ETÇİL", "ETENE", "ETFAL", "ETKİN", "ETLİK", "ETMEK", "ETNİK", "EVLAT", "EVRAK", "EVREN",
+            "EVRİM", "EVSEL", "EYLEM", "EYLÜL", "EYYUB", "EZBER", "EZİCİ", "EZMEK", "FAHİŞ",
+            "FAKİR", "FALAN", "FANTA", "FARAŞ", "FARZI", "FATİH", "FATSA", "FAYDA", "FAZIL", "GALİP",
+            "GALON", "GAMZE", "GARİP", "GAVAT", "GAYRİ", "GEBEŞ", "GEBRE", "GEÇÇE", "GEÇEN", "GELİN",
+            "GELİR", "GELME", "GENİŞ", "GEREK", "GİZEM", "GİZLİ", "GÖĞÜS", "GÖLGE", "GÖNÜL",
+            "GÖREV", "GÖRME", "GÖRÜM", "GÖRÜŞ", "GÜBRE", "GÜÇLÜ", "GÜLLÜ", "GÜLME", "GÜLÜŞ", "GÜMÜŞ",
+            "GÜNAH", "GÜNCE", "GÜNDÜ", "GÜNEŞ", "GÜNEY", "GÜNLÜ", "GÜVEN", "GÜZEL", "GÜZÜN", "HABİP",
+            "HABİL", "HACİM", "HADİŞ", "HAFIZ", "HAFTA", "HAKİM", "HALAT", "HALEF", "HALİS", "ILGIN",
+            "ILICA", "ILIMA", "IRAKI", "IRGAT", "İBARE", "İBRAZ", "İBRET", "İCBAR", "İÇLEM", "İÇLİK",
+            "İÇSEL", "İÇTEN", "İDAME", "İFADE", "İFFET", "İLAHE", "İLAHİ", "İLANİ", "İLAVE", "İLGEÇ",
+            "İLHAM", "İLKAN", "İLKER", "İLKİN", "İLLEK", "İLLET", "İLMİK", "İLYAS", "İMECE", "İMKAN",
+            "İMREK", "İMREN", "İMROZ", "İMSAK", "İNANÇ", "İNCİL", "İNCİR", "İNCEK", "İNCİK", "İNDİS",
+            "İNFAL", "İNKAR", "İNLİK", "İNSAF", "İNSAN", "İNTAN", "İPLİK", "İPTAL", "İPUCU", "İRADE",
+            "İRADİ", "İRFAN", "İRİCE", "İRİLİ", "İRKME", "IRMAK", "ISLAH", "ISLAK", "ISLIK", "İSRAF",
+            "İSTEK", "İSTEM", "İSVEÇ", "İTHAL", "İTHAM", "İTİCİ", "İTİNA", "İTMEK", "İVEDİ", "İVMEK",
+            "IYICE", "İZAFİ", "İZLEM", "JARSE", "JELOZ", "JETON", "JİKLE", "JİLET", "JOKER", "JOKEY",
+            "JÜRİŞ", "JÜTEK", "KABLO", "KABUK", "KABUL", "KABUS", "KAÇAK", "KAÇIK", "KADAR", "KADEH",
+            "KADER", "KAĞIT", "KAHVE", "KALEM", "KASIM", "KAŞIK", "KAYGI", "KAYIK", "KAYIP", "KAYIT",
+            "KAZAN", "KAZIK", "KEMAL", "KEMİK", "KENAR", "KENDİ", "KEPEK", "KESER", "KESİK", "KESİM",
+            "KESİN", "KESİT", "KEYİF", "KILIF", "KILIK", "KIRIK", "KIRIM", "KISIM", "KISIR", "KISIT",
+            "KİBAR", "KİLİM", "KİLİT", "KİMYA", "KİRAZ", "KİRLİ", "KİTAP", "KIYAS", "KIYIM", "KIYMA",
+            "KOLAY", "KOLEJ", "KOLLU", "KOLON", "KOMŞU", "KONAK", "KONDU", "KONUK", "KONUM", "KONUT",
+            "KOPYA", "KORKU", "KORNA", "KORUN", "KOŞUL", "KOŞUT", "KOVAN", "KOYUN", "KÖMÜR", "KÖPEK",
+            "KÖPRÜ", "KÖPÜK", "KÖRPE", "KUDUZ", "KULAK", "KULÜP", "KUMAR", "KUMAŞ", "KUMRU", "KUPON",
+            "KUPÜR", "KURAK", "KURAL", "KURAM", "KURAN", "KURGU", "KURUM", "KUZEN", "KUZEY", "KÜÇÜK",
+            "KÜLAH", "KÜLÇE", "KÜMES", "KÜNYE", "KÜSME", "KÜTÜK", "LAÇİN", "LADİN", "LAFIZ", "LAFZİ",
+            "LAGÜN", "LAHİT", "LAHOR", "LAHUT", "LAKAP", "LAKİN", "MABAT", "MABET", "MACAR", "MACUN",
+            "MADAM", "MADDE", "MADDİ", "MADEM", "MADEN", "MADER", "MAHAL", "MAHİR", "MAHUR", "MAHYA",
+            "MAKAS", "MAKET", "MAKRO", "MAKUL", "MALİK", "MAMUL", "MAMUT", "MANAV", "MANDA", "MANGO",
+            "MANTI", "MARKA", "MARTI", "MARUF", "MARUL", "MASAL", "MASAT", "MASKE", "MASUM", "MATEM",
+            "MAVİŞ", "MAYIS", "MAZOT", "MAZUR", "MEBUS", "MECAL", "MECRA", "MEDET", "MEHDİ", "MEKAN",
+            "MEKİK", "MELEK", "MELİK", "MEMUR", "MENFİ", "MENŞE", "MERAK", "MERAM", "MERCİ", "MERİH",
+            "MERMİ", "MESAJ", "MESAİ", "MESEL", "MESUT", "MEŞRU", "METAL", "METAN", "METİN", "METOT",
+            "METRE", "METRO", "MEVLA", "MEVZİ", "MEVZU", "MEYİL", "MEYVE", "MEZAR", "MEZAT", "MEZRA",
+            "MEZUN", "MIDIK", "MİDYE", "MİKRO", "MİLAT", "MİLİM", "MİLİS", "MİLLİ", "MİMAR", "MİMİK",
+            "MİNİK", "MİNÖR", "MİRAÇ", "MİRAS", "MİSAL", "MİSİL", "MISRA", "MİYOP", "MİZAH", "MİZAN",
+            "MODEL", "MODEM", "MODÜL", "MOĞOL", "MOLOZ", "MOTOR", "MOTİF", "MUCİT", "MUDİL", "MUĞLA",
+            "MUHAL", "MUHİT", "MUKİM", "MUMLU", "MUMYA", "MUNİS", "MURAT", "MUTLU", "MUZİP", "MUZUR",
+            "MÜDÜR", "MÜFTÜ", "MÜHİM", "MÜHÜR", "MÜJDE", "MÜMİN", "MÜZİK", "NABIZ", "NACAK", "NADAN",
+            "NADAS", "NADİM", "NADİR", "NAFİZ", "NAFTA", "NAĞME", "NAKİL", "NAKİT", "NAKIŞ", "NAKLİ",
+            "NAMLU", "NAMUS", "NANİK", "NARİN", "NASIL", "NASİP", "NASIR", "NAZAR", "NAZİK", "NAZIM",
+            "NAZIR", "NAZLI", "NEBZE", "NEDEN", "NEFES", "NEFİS", "NEHİR", "NEMLİ", "NESİL", "NESİR",
+            "NESNE", "NEYSE", "NİCEL", "NİÇİN", "NİFAK", "NİKAH", "NİKEL", "NİMET", "NİNNİ", "NİSAN",
+            "NİŞAN", "NİTEL", "NİYAZ", "NİYET", "NİZAM", "NOHUT", "NOKTA", "NOTER", "NÖBET", "NÖRON",
+            "NÜFUS", "NÜFUZ", "NÜKTE", "OBALI", "OBRUK", "ODACI", "ODALI", "ODSUZ", "OFLAZ", "OFSET",
+            "OJELİ", "OKAPİ", "OKLUK", "ÖBÜRÜ", "ÖDLEK", "ÖDÜNÇ", "ÖĞREN", "ÖĞREK", "ÖLÇEK", "PABUÇ",
+            "PAÇAL", "PAÇOZ", "PAKET", "PALAŞ", "PALET", "PALTO", "PAMPA", "PAMUK", "PANİK", "PARÇA",
+            "PARKA", "PARKE", "PASAJ", "PASAK", "PASLI", "PASTA", "PATEN", "PATİK", "PAZAR", "PAZEN",
+            "PEDAL", "PELTE", "PELÜŞ", "PEMBE", "PENÇE", "PENYE", "PERDE", "PERON", "PEŞİN", "PEYDA",
+            "PIHTI", "PINAR", "PIRTI", "PİLOT", "PİPET", "PİŞİK", "PİŞME", "PİYAZ", "PİYON", "PİZZA",
+            "PLAKA", "PLASE", "PLATO", "POŞET", "PUDRA", "PUNTO", "PUSLU", "PUSET", "PÜRÜZ", "RADAR",
+            "RADYO", "RAĞME", "RAHAT", "RAHİM", "RAHİP", "RAHLE", "RAHME", "RAKAM", "RAKET", "SABAH",
+            "SABAN", "SABAT", "SABIK", "SABIR", "SABİT", "SABUH", "SABUN", "SABUR", "SACAK", "SAÇAK",
+            "SAÇIK", "SAÇLI", "SAÇMA", "SADAK", "SADET", "SADIK", "SADIR", "SADME", "SAFÇA", "SAFER",
+            "SAFHA", "SAFİR", "SAFRA", "SAĞCI", "SAĞIM", "SAĞIN", "SAĞIR", "SAĞMA", "SAĞRI", "SAHAF",
+            "SAHAN", "SAHİH", "SAHİL", "SAHİP", "SAHNE", "SAHRA", "SAHRE", "SAHTE", "SAHUR", "SAİKA",
+            "SAKAF", "SAKAK", "SAKAL", "SAKAR", "SAKAT", "SAKIF", "SAKIK", "SAKIM", "SAKIN", "SAKIZ",
+            "SAKİL", "SAKİM", "SAKİN", "SAKİT", "SAKLI", "SALAH", "SALAK", "SALAM", "SALAŞ", "SALAT",
+            "SALCI", "SALÇA", "SALEP", "SALGI", "SALIK", "SALİL", "SALİM", "SALİP", "SALLI", "SALMA",
+            "SALON", "SALOZ", "SALPA", "SALSA", "SALTO", "SALUR", "SALYA", "SAMAN", "SAMBA", "SANAL",
+            "SANAT", "SANCI", "SANDE", "SANEM", "SANGI", "SANIK", "SANIŞ", "SANKİ", "SANLI", "SANMA",
+            "SANSA", "SAPAK", "SAPAN", "SAPIK", "SAPIŞ", "SAPLI", "SAPMA", "SARAÇ", "SARAK", "SARAT",
+            "SARAY", "SARGI", "SARIK", "SARIM", "SARIN", "SARIŞ", "SARIZ", "SARİG", "SARİH", "SARMA",
+            "SARPA", "SARPI", "SATEN", "SATHA", "SATHI", "SATIM", "SATIN", "SATIR", "SATIŞ", "SATMA",
+            "SAUNA", "SAVAÇ", "SAVAK", "SAVAN", "SAVAŞ", "SAVAT", "SAVCA", "SAVCI", "SAVLA", "SAVMA",
+            "SAVUR", "SAYFA", "SAYGI", "SAYIM", "SAYIN", "SAYIŞ", "SAYMA", "SAYRİ", "SAZAK", "SAZAN",
+            "SAZCI", "SAZLI", "SEANS", "SEBAT", "SEBEB", "SEBEP", "SEBİL", "SEBZE", "SECDE", "SEÇİM",
+            "SEÇİŞ", "SEÇME", "SEDEF", "SEDİR", "SEDYE", "SEFER", "SEFİH", "SEFİL", "SELAM", "SELEF",
+            "SELEK", "SELEN", "SELİM", "SELİS", "SELVA", "SELVİ", "SEMAH", "SEMAN", "SEMEÇ", "SEMEN",
+            "SEMER", "SEMİH", "SEMİZ", "SENCE", "SENEK", "SENET", "SENİR", "SENİT", "SEPEK", "SEPET",
+            "SEPİY", "SEHPA", "SERAK", "SERAP", "SERÇE", "SEREN", "SERGİ", "SERİK", "SERİM", "SERİN",
+            "SERİŞ", "SERME", "SERUM", "SERVİ", "SESÇİ", "SESLİ", "SETER", "SETIK", "SETİM", "SETİR",
+            "SETRE", "SEVAB", "SEVAP", "SEVDA", "SEVEÇ", "SEVGİ", "SEVİM", "SEVİR", "SEVİŞ", "SEVME",
+            "SEYEK", "SEYİR", "SEYİS", "SEYİT", "SEZGİ", "SEZİŞ", "SEZME", "SEZON", "SICAK", "SIÇAN",
+            "SIÇMA", "SIFAT", "SIFIR", "SIĞIN", "SIĞIR", "SIĞMA", "SIHHİ", "SIHRİ", "SIKÇA", "SIKIM",
+            "SIKIN", "SIKIT", "SIKIŞ", "SIKMA", "SIMAK", "SINAI", "SINAV", "SINDI", "SINIK", "SINIR",
+            "SINIŞ", "SINMA", "SIPKA", "SIRÇA", "SIRIK", "SIRIM", "SIRLI", "SIRMA", "SISKA", "SITMA",
+            "SİVAÇ", "SIVIK", "SIVİŞ", "SIVMA", "SIYGA", "SIZAK", "SIZIŞ", "SIZMA", "SİBİB", "SİBİP",
+            "SİCİL", "SİCİM", "SİDİK", "SİFİN", "SİFON", "SİGAR", "SİĞİL", "SİHİR", "SİİRT", "SİKKE",
+            "SİLAH", "SİLAJ", "SİLGİ", "SİLİK", "SİLİS", "SİLİŞ", "SİLKİ", "SİLME", "SİLOA", "SİMAV",
+            "SİMGE", "SİMİT", "SİMYA", "SİNAL", "SİNER", "SİNİK", "SİNİR", "SİNİŞ", "SİNLE", "SİNME",
+            "SİNOP", "SİNSİ", "SİNÜS", "SİPER", "SİPSİ", "SİREN", "SİRKE", "SİRMO", "SİROZ", "SİRTO",
+            "SİSLİ", "SİTEM", "SİTİL", "SİVAS", "SİVİL", "SİVRİ", "SİYAH", "SİYAK", "SİYAM", "SİYEK",
+            "SİYER", "SİYME", "SİZCE", "SKALA", "SKİNK", "SKODA", "SLAYT", "SOBAÇ", "SOBRA", "SOCCU",
+            "SODAÇ", "SODAL", "SODYO", "SOFRA", "SOFTA", "SOĞAN", "SOĞUK", "SOKAK", "SOKET", "SOKUM",
+            "SOKUR", "SOKUŞ", "SOKMA", "SOLAÇ", "SOLAK", "SOLCU", "SOLUK", "SOLUŞ", "SOLMA", "SOMAK",
+            "SOMAL", "SOMON", "SOMUN", "SOMUT", "SOMYA", "SONAR", "SONAT", "SONDA", "SONLU", "SONRA",
+            "SONCU", "SOPLI", "SOPPU", "SORAK", "SORGU", "SORİT", "SORUM", "SORUN", "SORUŞ", "SORMA",
+            "SOSİS", "SOYKA", "SOYLU", "SOYUM", "SOYUŞ", "SOYUT", "SOYMA", "SÖĞÜŞ", "SÖĞÜT", "SÖKEL",
+            "SÖKÜK", "SÖKÜM", "SÖKÜN", "SÖKÜŞ", "SÖKME", "SÖLOM", "SÖNME", "SÖNÜK", "SÖVÜŞ", "SÖVME",
+            "SÖZCÜ", "SÖZLÜ", "SÖZEL", "SÖZMA", "SPADA", "SPAZM", "SPERM", "SPEYM", "SPİKA", "STANT",
+            "START", "STATÜ", "STENO", "STERG", "STERİ", "STİLO", "STOKA", "STOKİ", "STORA", "STRAS",
+            "STRES", "SUARE", "SUBAS", "SUBAY", "SUBRA", "SUCİY", "SUÇLU", "SUDAK", "SUDAN", "SUFLE",
+            "SUKUT", "SULAK", "SULUK", "SUMAK", "SUNAK", "SUNGU", "SUNTA", "SUNUM", "SUNUŞ", "SUNMA",
+            "SUOKU", "SUPAP", "SURAT", "SURET", "SURUÇ", "SUSAK", "SUSAM", "SUSKU", "SUSUZ", "SUSUŞ",
+            "SUSMA", "SUTAŞ", "SUTLU", "SUVAT", "SUVLA", "SUYUK", "SÜBEK", "SÜCUT", "SÜĞME", "SÜKUN",
+            "SÜKUT", "SÜLUK", "SÜLÜN", "SÜLÜS", "SÜMER", "SÜMEY", "SÜMÜK", "SÜNGÜ", "SÜNME", "SÜNNİ",
+            "SÜPER", "SÜRAT", "SÜREÇ", "SÜREK", "SÜREN", "SÜRFE", "SÜRGÜ", "SÜRME", "SÜRRE", "SÜRÜÇ",
+            "SÜRÜM", "SÜRÜŞ", "SÜSEN", "SÜSLÜ", "SÜSME", "SÜTÇÜ", "SÜTLÜ", "SÜTUN", "SÜVEN", "SÜVME",
+            "SÜYEK", "SÜYÜM", "SÜZGÜ", "SÜZÜK", "SÜZÜŞ", "SÜZME", "ŞABAN", "ŞAFAK", "ŞAHAP", "ŞAHIS",
+            "ŞAHİN", "ŞAHİT", "ŞAHNE", "ŞAHSİ", "ŞAİBE", "TABAK", "TABAN", "TABİP", "TABİR", "TABLA",
+            "TABLO", "TABUR", "TABUT", "TACİL", "TARİF", "TARİH", "TARLA", "TASAR", "TASMA", "TAŞÇI",
+            "TAŞIT", "TAŞLI", "TAŞMA", "TATİL", "TATLI", "TAVAN", "TAVIR", "TAVİZ", "TAVLA", "TAYİN",
+            "TEKEL", "TEKER", "TEKİL", "TEKİN", "TEKİR", "TEKNE", "TELAŞ", "TELİF", "TEMAS", "TEMEL",
+            "TEMİZ", "TEMPO", "TENHA", "TENİS", "TEPSİ", "TERAS", "TERFİ", "TERİM", "TERLİ", "TERZİ",
+            "TESİR", "TESİS", "TESTİ", "TEYZE", "TEZAT", "TIBBİ", "TIFIL", "TIKIZ", "TIMAR", "TİLKİ",
+            "TİPİK", "TİRAJ", "TİTRE", "TOHUM", "TOKAT", "TOKLU", "TOMAR", "TONAJ", "TONER", "TONLU",
+            "TOPAÇ", "TOPAL", "TOPÇU", "TOPLA", "TOPLU", "TOPUZ", "TORBA", "TORUN", "TOSUN", "TOTAL",
+            "TOTEM", "TÖREN", "TÖRPÜ", "TRAFO", "TRANŞ", "TRİKO", "TUFAN", "TUGAY", "TUĞLA", "TUĞRA",
+            "TULUM", "TURAN", "TURBO", "TURNA", "TURNE", "TURŞU", "TUTAK", "TUTAM", "TUTAR", "TUTKU",
+            "TUTMA", "TUTUM", "TUTUŞ", "TUZLA", "TUZLU", "TÜFEK", "TÜMCE", "TÜMEL", "TÜMEN", "TÜMÖR",
+            "TÜNEK", "TÜNEL", "TÜREV", "TÜRKÜ", "TÜRLÜ", "TÜTSÜ", "TÜTÜN", "TÜYLÜ", "UCUBE", "UÇARI",
+            "UÇSUZ", "UÇUCU", "UFRAK", "UFKUN", "ULEMA", "ULUFE", "ÜCRET", "ÜÇGEN", "ÜÇLÜK", "ÜFLEÇ",
+            "ÜMERA", "ÜNİTE", "ÜNLEM", "ÜRSEK", "VAGON", "VAHİM", "VAHİT", "VAHŞİ", "VAKAR", "VAKIA",
+            "VAKIF", "VAŞAK", "YAFTA", "YAĞCI", "YAĞIŞ", "YAĞLI", "YAĞMA", "YALAN", "YALAZ", "YALIÇ",
+            "YALIM", "YALIN", "ZABİT", "ZAFER", "ZAĞCI", "ZAHİD", "ZAHİR", "ZALİM", "ZAMAN", "ZAMBAK",
+            "ZAMİR", "ZANLI", "NİĞDE", "TAHTA"
+        ];
+
         let secretWord = "";
         let currentRow = 0;
         let currentCol = 0;
@@ -467,6 +465,10 @@
             ["ENTER", "Z", "X", "C", "V", "B", "N", "M", "Ö", "Ç", "SİL"]
         ];
 
+        function showMessage(text) {
+            message.textContent = text;
+        }
+
         function turkceBuyukHarf(metin) {
             return metin
                 .replace(/i/g, "İ")
@@ -475,7 +477,6 @@
         }
 
         function cleanTextForCheck(text) {
-            // Türkçe karakterleri tamamen standartlaştırarak kontrol hatalarını sıfırlıyoruz.
             return text
                 .replace(/İ/g, "I")
                 .replace(/ı/g, "I")
@@ -487,15 +488,8 @@
         function toggleTheme() {
             const currentTheme = document.documentElement.getAttribute("data-theme");
             const toggleBtn = document.getElementById("theme-toggle");
-            
-            if (currentTheme === "cute-purple") {
-                document.documentElement.setAttribute("data-theme", "dark");
-                toggleBtn.textContent = "☀️ Aydınlık";
-                logo.textContent = "WORDLE";
-                return;
-            }
 
-            if (currentTheme === "dark") {
+            if (currentTheme === "cute-purple" || currentTheme === "dark") {
                 document.documentElement.removeAttribute("data-theme");
                 toggleBtn.textContent = "🌙 Karanlık";
                 logo.textContent = "WORDLE";
@@ -511,7 +505,7 @@
             currentRow = 0;
             currentCol = 0;
             newGameBtn.style.display = "none";
-            message.textContent = "";
+            showMessage("");
 
             if (document.documentElement.getAttribute("data-theme") === "cute-purple") {
                 document.documentElement.removeAttribute("data-theme");
@@ -520,9 +514,8 @@
             }
 
             secretWord = KELIMELER[Math.floor(Math.random() * KELIMELER.length)];
-            console.log("Hile Gözcücü (Kelime):", secretWord); 
+            console.log("Hile Gözcücü (Kelime):", secretWord);
 
-            // Matrisi Oluştur
             board.innerHTML = "";
             for (let r = 0; r < ROW_COUNT; r++) {
                 const rowDiv = document.createElement("div");
@@ -536,7 +529,6 @@
                 board.appendChild(rowDiv);
             }
 
-            // Klavyeyi Oluştur
             keyboard.innerHTML = "";
             KEYBOARD_LAYOUT.forEach(row => {
                 const rowDiv = document.createElement("div");
@@ -570,19 +562,17 @@
                     tile.textContent = "";
                     tile.removeAttribute("data-state");
                 }
-                message.textContent = "";
-            } 
-            else if (key === "ENTER") {
+                showMessage("");
+            } else if (key === "ENTER") {
                 if (currentCol === COL_COUNT) {
                     checkRow();
                 } else {
                     showMessage("Kelimeyi tamamlayın! 🥺");
                 }
-            } 
-            else if (/^[A-ZĞÜŞİÖÇIıi]$/i.test(key)) { 
+            } else if (/^[A-ZĞÜŞİÖÇIıi]$/i.test(key)) {
                 if (currentCol < COL_COUNT) {
                     const tile = document.getElementById(`tile-${currentRow}-${currentCol}`);
-                    const upperKey = turkceBuyukHarf(key); 
+                    const upperKey = turkceBuyukHarf(key);
                     tile.textContent = upperKey;
                     tile.setAttribute("data-state", "tiled");
                     currentCol++;
@@ -591,15 +581,26 @@
         }
 
         document.addEventListener("keydown", (e) => {
-            let key = e.key;
-            if (key === "Backspace") {
+            if (e.key === "Backspace") {
                 handleInput("SİL");
-            } else if (key === "Enter") {
+            } else if (e.key === "Enter") {
                 handleInput("ENTER");
-            } else {
-                handleInput(key);
+            } else if (!e.ctrlKey && !e.metaKey && !e.altKey) {
+                handleInput(e.key);
             }
         });
+
+        function updateKeyboardState(letter, newState) {
+            const keyEl = document.getElementById(`key-${letter}`);
+            if (!keyEl) return;
+
+            const priority = { absent: 1, present: 2, correct: 3 };
+            const currentState = keyEl.getAttribute("data-state");
+
+            if (!currentState || priority[newState] > priority[currentState]) {
+                keyEl.setAttribute("data-state", newState);
+            }
+        }
 
         function checkRow() {
             let guess = "";
@@ -607,83 +608,67 @@
                 guess += document.getElementById(`tile-${currentRow}-${c}`).textContent;
             }
 
-            // --- 💜 ÖNCELİKLİ "DENİZ" SÜRPRİZ KONTROLÜ 💜 ---
-            // Sözlük kontrolünden önce mor tema kontrolünü yaparak tüm takılmaları önlüyoruz.
             const cleanGuess = cleanTextForCheck(guess);
-            if (cleanGuess === "DENIZ") {
+            const isDenizSurprise = cleanGuess === "DENIZ";
+
+            if (isDenizSurprise) {
                 document.documentElement.setAttribute("data-theme", "cute-purple");
                 document.getElementById("theme-toggle").textContent = "💜 Kalpli Mod";
                 logo.textContent = "🎀 WORDLE 💜";
                 showMessage("✨ Tatlış kalpli mod açıldı! ✨");
-            } else {
-                // Eğer yazılan kelime DENİZ değilse normal sözlük kontrolünü yapmaya devam et
-                if (!KELIMELER.includes(guess)) {
-                    showMessage("Sözlükte bulunamadı! 😿");
-                    return;
-                }
-            }
-            // --------------------------------------------------------
-
-            let secretLetters = secretWord.split("");
-            let rowStates = Array(COL_COUNT).fill("absent");
-
-            for (let c = 0; c < COL_COUNT; c++) {
-                if (guess[c] === secretWord[c]) {
-                    rowStates[c] = "correct";
-                    secretLetters[c] = null; 
-                }
-            }
-
-            for (let c = 0; c < COL_COUNT; c++) {
-                if (rowStates[c] === "correct") continue;
-
-                let index = secretLetters.indexOf(guess[c]);
-                if (index !== -1) {
-                    rowStates[c] = "present";
-                    secretLetters[index] = null;
-                }
-            }
-
-            for (let c = 0; c < COL_COUNT; c++) {
-                const tile = document.getElementById(`tile-${currentRow}-${c}`);
-                const letter = guess[c];
-                const state = rowStates[c];
-
-                tile.setAttribute("data-state", state);
-                updateKeyboard(letter, state);
-            }
-
-            if (guess === secretWord) {
-                showMessage("Tebrikler! Kazandınız! 🎉💜✨");
-                gameOver = true;
-                newGameBtn.style.display = "block"; 
+            } else if (!KELIMELER.includes(guess)) {
+                showMessage("Sözlükte bulunamadı! 😿");
                 return;
             }
 
-            if (currentRow === ROW_COUNT - 1) {
-                showMessage(`Olsun, bir dahakine! Kelime: ${secretWord} 🥺`);
+            const secretLetters = secretWord.split("");
+            const guessLetters = guess.split("");
+            const rowStates = Array(COL_COUNT).fill("absent");
+
+            // 1. geçiş: Tam doğru yerdeki harfler (yeşil / mor)
+            for (let c = 0; c < COL_COUNT; c++) {
+                if (guessLetters[c] === secretLetters[c]) {
+                    rowStates[c] = "correct";
+                    secretLetters[c] = null;
+                }
+            }
+
+            // 2. geçiş: Kelimede başka yerde bulunan harfler (sarı / pembe)
+            for (let c = 0; c < COL_COUNT; c++) {
+                if (rowStates[c] === "absent") {
+                    const idx = secretLetters.indexOf(guessLetters[c]);
+                    if (idx !== -1) {
+                        rowStates[c] = "present";
+                        secretLetters[idx] = null;
+                    }
+                }
+            }
+
+            // Kutucukları ve klavyeyi güncelle
+            for (let c = 0; c < COL_COUNT; c++) {
+                const tile = document.getElementById(`tile-${currentRow}-${c}`);
+                tile.setAttribute("data-state", rowStates[c]);
+                updateKeyboardState(guessLetters[c], rowStates[c]);
+            }
+
+            // Oyun sonu kontrolü
+            if (guess === secretWord) {
                 gameOver = true;
-                newGameBtn.style.display = "block"; 
+                showMessage("Tebrikler, bildin! 🎉");
+                newGameBtn.style.display = "inline-block";
                 return;
             }
 
             currentRow++;
             currentCol = 0;
-        }
 
-        function updateKeyboard(letter, state) {
-            const keyBtn = document.getElementById(`key-${letter}`);
-            if (!keyBtn) return;
-
-            const currentState = keyBtn.getAttribute("data-state");
-            if (currentState === "correct") return;
-            if (currentState === "present" && state === "absent") return;
-
-            keyBtn.setAttribute("data-state", state);
-        }
-
-        function showMessage(text) {
-            message.textContent = text;
+            if (currentRow === ROW_COUNT) {
+                gameOver = true;
+                showMessage(`Hak bitti! Kelime: ${secretWord}`);
+                newGameBtn.style.display = "inline-block";
+            } else if (!isDenizSurprise) {
+                showMessage("");
+            }
         }
 
         initGame();
